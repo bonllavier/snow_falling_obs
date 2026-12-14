@@ -28,3 +28,11 @@ La capa reutiliza tres texturas de 64 × 64 y recicla los copos al salir de pant
 ## 2026-12-14 · XAMPP local
 
 Apache sirve los cuatro archivos web por enlaces simbólicos en http://localhost/snow_falling_project/ con acceso local. Se comprobó que ambas URL y los recursos coinciden con los originales, que README.md devuelve 404 y que Chromium ejecuta el configurador.
+
+## 2026-12-14 · Restauración de ajustes
+
+Se sustituyó el icono de reinicio por un botón con texto y confirmación. Chromium verificó en XAMPP que los 14 ajustes del panel y la URL recuperan sus valores iniciales.
+
+## 2026-12-14 · Copos de seis puntas
+
+Se añadieron tres texturas reutilizables de 24 × 24 con ramas y orientaciones distintas. El control «Copos de seis puntas» en Efectos aplica por defecto a un 18 % de los copos con tamaño base de al menos 8. Se mantiene su escala y se atenúa su opacidad. Con cristales=0 se recupera la nieve original. Se revisaron capturas de Chromium a 1920 × 1080 sobre negro con el valor inicial y con cristales=100.

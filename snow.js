@@ -8,6 +8,7 @@ const fields = {
   viento: ['Viento', -100, 100, 35],
   escena: ['Opacidad de la escena', 0, 100, 100],
   opacidad: ['Opacidad de los copos', 0, 100, 90],
+  cristales: ['Copos de seis puntas', 0, 100, 18],
   balanceo: ['Balanceo lateral', 0, 200, 100],
   desenfoque: ['Desenfoque', 0, 100, 35],
   centelleo: ['Centelleo blanco', 0, 100, 16],
@@ -50,15 +51,49 @@ function texture(soft, prism = false) {
   return tile;
 }
 const sharp = texture(false), blur = texture(true), light = texture(true,true);
+
+// Six arms with paired branches. Cache different orientations for the whole scene.
+function crystalTexture(variant) {
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 24;
+  const c = tile.getContext('2d');
+  c.translate(12,12);
+  c.rotate(variant*Math.PI/18);
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  c.strokeStyle = 'white';
+  c.lineWidth = 2;
+  c.beginPath();
+  for (let arm=0; arm<6; arm++) {
+    c.moveTo(0,0);
+    c.lineTo(0,-10);
+    for (const side of [-1,1]) {
+      c.moveTo(0,-5);
+      c.lineTo(side*3,-7.5);
+      if (variant === 1) {
+        c.moveTo(0,-2);
+        c.lineTo(side*2,-4);
+      }
+    }
+    c.rotate(Math.PI/3);
+  }
+  c.stroke();
+  return tile;
+}
+const crystals = [0,1,2].map(crystalTexture);
+
 function populate() {
   const count = Math.min(1000, Math.round(310 * width * height / (1920*1080) / (scale*scale) * config.densidad/100));
   if (flakes.length > count) flakes.length = count;
   while (flakes.length < count) {
     const z = Math.random() ** 1.5;
+    const size = (2.7+z*z*11) * (.75+Math.random()*.5);
     flakes.push({
+      size,
+      crystalChance: size >= 8 ? Math.random()*100 : Infinity,
+      crystal: crystals[Math.floor(Math.random()*crystals.length)],
       x: Math.random()*(width+80)-40, y: Math.random()*(height+80)-40,
       z, phase: Math.random()*Math.PI*2, rate: .55+Math.random()*.8,
-      size: (2.7+z*z*11) * (.75+Math.random()*.5),
       speed: (24+z*70)*(.8+Math.random()*.4),
       focus: z>.83 ? Math.random()*.35 : Math.random()*.78+.22
     });
@@ -95,7 +130,14 @@ function draw(dt) {
     const h = d*(.85+.15*Math.sin(angle*1.7));
     const alpha = config.opacidad/100*(.48+.52*f.z)*(1-flicker+flicker*Math.cos(angle*2));
     ctx.globalAlpha = alpha;
-    ctx.drawImage(f.focus < config.desenfoque/100 ? blur : sharp,f.x-d/2,f.y-h/2,d,h);
+    const soft = f.focus < config.desenfoque/100;
+    const crystal = f.crystalChance < config.cristales;
+    if (crystal) {
+      // Keep the same bounds and soften the brightest edges in the foreground.
+      ctx.globalAlpha = alpha*(soft ? .72 : .86);
+    }
+    const sprite = crystal ? f.crystal : (soft ? blur : sharp);
+    ctx.drawImage(sprite,f.x-d/2,f.y-h/2,d,h);
     if (config.brillo && f.z>.34) {
       const glow = 1-Math.abs(f.x-beam+(f.y-height/2)*.32)/(width*.16);
       const flash = Math.sin(angle*2.2);

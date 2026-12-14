@@ -76,6 +76,7 @@ get('reset').onclick = () => {
   updateBackground();
   sync();
   save();
+  statusLine.textContent = "Valores por defecto restaurados.";
 };
 get('pause').onclick = e => {
   paused = !paused;

@@ -14,6 +14,8 @@ Consulta la [guía de publicación de GitHub Pages](https://docs.github.com/en/p
 
 ## Probar con fondo negro
 
+Pulsa **Restaurar valores por defecto** debajo del título para recuperar los ajustes iniciales de ambas pestañas y el fondo negro. Para aplicar esos valores en OBS, vuelve a copiar el enlace.
+
 Abre `?panel=1` para ver la nieve sobre negro. En **Fondo de prueba** puedes alternar entre negro y paisaje. En **Efectos** puedes bajar la opacidad del fondo para probar el contraste. El enlace de OBS excluye ambos ajustes.
 
 En **Nieve**, la opacidad de la escena atenúa toda la capa de nieve, incluidos los destellos. No modifica la cámara. En **Efectos**, la opacidad de los copos ajusta su visibilidad individual y también influye en sus reflejos. Para ocultar la nieve por completo usa `escena=0`.
@@ -43,6 +45,7 @@ Usa `?` antes del primer parámetro y `&` entre los siguientes. Respeta las may�
 | viento | −100 a 100 | 35 | Negativo hacia la izquierda, cero sin viento dominante |
 | escena | 0 a 100 | 100 | Opacidad de toda la capa de nieve |
 | opacidad | 0 a 100 | 90 | Visibilidad individual de los copos |
+| cristales | 0 a 100 | 18 | Porcentaje de copos medianos y grandes con seis puntas. Los pequeños siguen redondos. |
 | balanceo | 0 a 200 | 100 | Oscilación lateral adicional al viento |
 | desenfoque | 0 a 100 | 35 | Aumenta la proporción de copos difusos |
 | centelleo | 0 a 100 | 16 | Variación de luz blanca de cada copo |
